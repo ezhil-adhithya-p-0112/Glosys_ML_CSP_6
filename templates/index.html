@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-commerce Customer Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🛒 E-commerce Customer Classification</h1>
+
+   <form action="/predict" method="post">
+    <input type="number"
+           name="quantity"
+           placeholder="Quantity"
+           required>
+
+    <input type="number"
+           step="0.01"
+           name="unit_price"
+           placeholder="Unit Price"
+           required>
+
+    <button type="submit">Predict</button>
+</form>
+
+
+    {% if prediction_text %}
+        {% if label == "high" %}
+            <div class="result high">
+                {{ prediction_text }}
+            </div>
+        {% else %}
+            <div class="result low">
+                {{ prediction_text }}
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+
+</body>
+</html>
